@@ -7,10 +7,6 @@
   "transport": "Restricted reverse SSH to loopback origin only",
   "auth_runtime": "synctools-web-qq.service",
   "edge_tunnel": "synctools-web-edge-tunnel.service",
-  "secrets": "Root-only environment file; never stored in repository",
   "certificates": "Automatic HTTP-01 renewal, isolated certbot environment and daily systemd timer",
-  "qq_live_status": "Tencent error 100008: QQ login not enabled; app review still pending",
-  "ac_order_logic_changed": false,
-  "email_dns_changed": false,
-  "desktop_mobile_ui_verified": true
+  "qq_live_status": "Tencent error 100008: QQ login not enabled; app review still pending"
 }

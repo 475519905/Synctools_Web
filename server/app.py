@@ -1,4 +1,4 @@
-"""QQ identity login only. No order entitlements are granted here."""
+"""QQ OAuth login service for SyncTools Web."""
 import hashlib,hmac,json,os,secrets,sqlite3,time
 from urllib.parse import urlencode,urlparse
 from urllib.request import Request,urlopen
