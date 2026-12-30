@@ -1,3 +1,4 @@
+import hashlib
 import json
 import unittest
 import xml.etree.ElementTree as ET
@@ -62,6 +63,21 @@ class Page(HTMLParser):
 
 
 class ProductPageTests(unittest.TestCase):
+    def test_static_asset_versions_match_contents(self):
+        pages = list(ROOT.glob("*.html")) + list((ROOT / "products").glob("*/index.html"))
+        for file in pages:
+            page = Page(file)
+            for tag, attr in (("link", "href"), ("script", "src")):
+                for item in page.attrs(tag):
+                    ref = urlsplit(item.get(attr, ""))
+                    if ref.scheme or ref.netloc or not (ref.path.endswith(".css") or ref.path.endswith(".js")):
+                        continue
+                    asset = (file.parent / ref.path).resolve()
+                    if asset.name not in ("styles.css", "product-page.css", "subpage.css") and asset.parent != ROOT / "assets" / "js":
+                        continue
+                    expected = hashlib.sha256(asset.read_bytes()).hexdigest()[:12]
+                    self.assertEqual(ref.query, "v=" + expected, (file, ref.path))
+
     def test_home_links_work_with_no_javascript(self):
         for filename in ("index.html", "SyncTools Pro.html"):
             page = Page(ROOT / filename)

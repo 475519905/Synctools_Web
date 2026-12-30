@@ -2,6 +2,7 @@
 /* The product pages are pre-rendered so navigation and the complete product copy
  * remain usable, discoverable and indexable without React or JavaScript. */
 const fs = require('node:fs');
+const { createHash } = require('node:crypto');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
@@ -11,6 +12,9 @@ const prefix = '../../';
 const store = 'https://sync-tools.taobao.com/';
 const suite = 'https://synctools.gumroad.com/l/gpsyoj';
 const check = process.argv.includes('--check');
+const fingerprint = file => createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex').slice(0, 12);
+const stylesVersion = fingerprint('styles.css');
+const productStylesVersion = fingerprint('product-page.css');
 const fonts = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;600;700&display=swap';
 const favicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23f5f3ee'/%3E%3Ccircle cx='8' cy='12' r='5' fill='none' stroke='%235b2bd6' stroke-width='2'/%3E%3Ccircle cx='16' cy='12' r='5' fill='none' stroke='%238b5cf6' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%235b2bd6'/%3E%3C/svg%3E";
 const E = str => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -76,8 +80,8 @@ function productPage(p) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="${E(fonts)}">
-  <link rel="stylesheet" href="${prefix}styles.css?v=products20261230">
-  <link rel="stylesheet" href="${prefix}product-page.css?v=products20261230">
+  <link rel="stylesheet" href="${prefix}styles.css?v=${stylesVersion}">
+  <link rel="stylesheet" href="${prefix}product-page.css?v=${productStylesVersion}">
 </head>
 <body class="product-page">
   <a class="product-skip" href="#main">跳转到主要内容</a>

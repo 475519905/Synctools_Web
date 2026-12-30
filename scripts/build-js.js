@@ -6,6 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { createHash } = require('crypto');
 const https = require('https');
 
 const BABEL_URL = 'https://unpkg.com/@babel/standalone@7.29.0/babel.min.js';
@@ -64,6 +65,21 @@ function compile(Babel, outFile, sources) {
   fs.writeFileSync(outFile, banner + result + '\n');
 }
 
+// Use a hash of each public entry asset instead of a date-based cache key.
+// A CDN may have cached a date key before the updated content was deployed.
+function refreshAssetURLs() {
+  const assets = new Map();
+  for (const file of fs.readdirSync('.').filter(name => name.endsWith('.html'))) {
+    const original = read(file);
+    const updated = original.replace(/(\b(?:href|src)=")((?:assets\/js\/[^"?]+\.js|styles\.css|subpage\.css))(?:\?v=[^"]+)?(?=")/g, (match, before, asset) => {
+      if (!fs.existsSync(asset)) return match;
+      if (!assets.has(asset)) assets.set(asset, createHash('sha256').update(fs.readFileSync(asset)).digest('hex').slice(0, 12));
+      return before + asset + '?v=' + assets.get(asset);
+    });
+    if (updated !== original) fs.writeFileSync(file, updated);
+  }
+}
+
 async function main() {
   const Babel = await loadBabel();
 
@@ -88,6 +104,7 @@ async function main() {
       [source, read(source)],
     ]);
   }
+  refreshAssetURLs();
 }
 
 main().catch((error) => {
