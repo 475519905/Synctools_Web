@@ -86,7 +86,9 @@ function Nav() {
     href: "#pricing"
   }, "\u5B9A\u4EF7"), React.createElement("a", {
     href: "Docs.html"
-  }, "\u6587\u6863")), React.createElement("div", {
+  }, "\u6587\u6863"), React.createElement("a", {
+    href: "https://activate.synctools.cn/download"
+  }, "\u4E0B\u8F7D")), React.createElement("div", {
     style: {
       display: 'flex',
       gap: 8,
@@ -120,6 +122,8 @@ function Nav() {
   }, "\u5B9A\u4EF7"), React.createElement("a", {
     href: "Docs.html"
   }, "\u6587\u6863"), React.createElement("a", {
+    href: "https://activate.synctools.cn/download"
+  }, "\u4E0B\u8F7D"), React.createElement("a", {
     href: "Store.html"
   }, "\u5546\u5E97"), React.createElement("a", {
     href: buyUrl,
@@ -1722,7 +1726,7 @@ function Footer() {
   }, "Pricing"), React.createElement("a", {
     href: "Store.html"
   }, "\u6388\u6743\u65B9\u6848"), React.createElement("a", {
-    href: "Download.html"
+    href: "https://activate.synctools.cn/download"
   }, "\u4E0B\u8F7D\u4E2D\u5FC3"))), React.createElement("div", null, React.createElement("h4", null, "Connectors"), React.createElement("div", {
     className: "links"
   }, React.createElement("a", {
@@ -1744,7 +1748,9 @@ function Footer() {
   }, React.createElement("a", {
     href: "Docs.html"
   }, "\u6587\u6863\u4E2D\u5FC3"), React.createElement("a", {
-    href: "Download.html"
+    href: "Docs.html#changelog"
+  }, "\u66F4\u65B0\u65E5\u5FD7"), React.createElement("a", {
+    href: "https://activate.synctools.cn/download"
   }, "\u4E0B\u8F7D\u63D2\u4EF6"), React.createElement("a", {
     href: "https://sync-tools.taobao.com/"
   }, "\u5B98\u65B9\u5546\u57CE"), React.createElement("a", {

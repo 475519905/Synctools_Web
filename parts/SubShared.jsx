@@ -15,7 +15,7 @@ function SubNav({ current }) {
     { href: './#products', label: '产品' },
     { href: 'Store.html', label: '商店' },
     { href: 'Docs.html', label: '文档' },
-    { href: 'Download.html', label: '下载' },
+    { href: 'https://activate.synctools.cn/download', label: '下载' },
   ];
   return (
     <nav className="nav">
@@ -81,7 +81,7 @@ function SubFooter() {
             <div className="links">
               <a href="./">首页</a>
               <a href="Store.html">商店</a>
-              <a href="Download.html">下载</a>
+              <a href="https://activate.synctools.cn/download">下载</a>
               <a href="Docs.html">文档</a>
             </div>
           </div>
@@ -89,15 +89,14 @@ function SubFooter() {
             <h4>Resources</h4>
             <div className="links">
               <a href="Docs.html">文档中心</a>
-              <a href="#">社区</a>
-              <a href="#">更新日志</a>
+              <a href="Docs.html#changelog">更新日志</a>
             </div>
           </div>
           <div>
             <h4>Account</h4>
             <div className="links">
               <a href="Account.html">用户中心</a>
-              <a href="#">联系支持</a>
+              <a href="Docs.html#resources">资源与支持</a>
             </div>
           </div>
         </div>

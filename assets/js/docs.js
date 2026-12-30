@@ -62,7 +62,7 @@ function SubNav({
     href: 'Docs.html',
     label: '文档'
   }, {
-    href: 'Download.html',
+    href: 'https://activate.synctools.cn/download',
     label: '下载'
   }];
   return React.createElement("nav", {
@@ -185,7 +185,7 @@ function SubFooter() {
   }, "\u9996\u9875"), React.createElement("a", {
     href: "Store.html"
   }, "\u5546\u5E97"), React.createElement("a", {
-    href: "Download.html"
+    href: "https://activate.synctools.cn/download"
   }, "\u4E0B\u8F7D"), React.createElement("a", {
     href: "Docs.html"
   }, "\u6587\u6863"))), React.createElement("div", null, React.createElement("h4", null, "Resources"), React.createElement("div", {
@@ -193,16 +193,14 @@ function SubFooter() {
   }, React.createElement("a", {
     href: "Docs.html"
   }, "\u6587\u6863\u4E2D\u5FC3"), React.createElement("a", {
-    href: "#"
-  }, "\u793E\u533A"), React.createElement("a", {
-    href: "#"
+    href: "Docs.html#changelog"
   }, "\u66F4\u65B0\u65E5\u5FD7"))), React.createElement("div", null, React.createElement("h4", null, "Account"), React.createElement("div", {
     className: "links"
   }, React.createElement("a", {
     href: "Account.html"
   }, "\u7528\u6237\u4E2D\u5FC3"), React.createElement("a", {
-    href: "#"
-  }, "\u8054\u7CFB\u652F\u6301")))), React.createElement("div", {
+    href: "Docs.html#resources"
+  }, "\u8D44\u6E90\u4E0E\u652F\u6301")))), React.createElement("div", {
     className: "footer-bottom"
   }, React.createElement("div", null, "\xA9 2026 SyncTools \xB7 All rights reserved"), React.createElement("div", null, "v3.0.4"))));
 }
@@ -220,6 +218,31 @@ Object.assign(window, {
   SubLogoMark,
   SubToast
 });
+const CHANGELOG_ENTRIES = [{
+  "version": "V3.2.2",
+  "channel": "试验版",
+  "latest": true,
+  "summary": "Blender → Cinema 4D 灯光迁移修复",
+  "changes": ["修复标准模式下灯光过曝和灯面尺寸异常，改善区域光、聚光灯、点光源、太阳光的亮度以及矩形、圆形灯面尺寸还原。", "改善带多级父对象变换或关键帧的灯光位置、缩放和动画曲线，并自动清理临时灯光缓存。"],
+  "note": "升级前先备份工程；建议 Blender 与 C4D 两端一同升级并重启，再重新导出。"
+}, {
+  "version": "V3.2.1",
+  "channel": "试验版",
+  "summary": "FBX 导出稳定性及 Octane 材质增强",
+  "changes": ["修复 C4D FBX 导出的识别异常，优化多对象去重，减少复杂场景的重复与漏导。", "优化非 UVW 投射材质的临时 UVW 处理，导出后自动清理，降低贴图错位。", "新增 Octane Flakes、Edge Tint、圆角到倒角和灰度单色贴图模式的转换支持。", "修复 C4D 与 Blender 对 3.2.x 更新版本的识别问题。"]
+}, {
+  "version": "V3.20",
+  "channel": "试验版",
+  "summary": "全新跨平台原生核心",
+  "changes": ["切换至跨平台原生核心，适配 Windows、macOS Intel / Apple Silicon 和中文用户名路径；Blender 端 SyncTools、Octane、Redshift 三个扩展免激活。", "扩充 Redshift 材质与灯光转换，覆盖常见嵌套组、数学及混合节点、噪波、菲涅尔、渐变、法线贴图和无限光。", "优化 Octane 色彩空间、渐变、Falloff、Universal 及嵌套混合材质处理，补充法线和多种贴图投射。", "修复 Quick / Beta 快速模式偶发错误，以及 Blender 4.2 / 5.x 扩展的版本号读取问题。"]
+}, {
+  "version": "V3.16",
+  "channel": "稳定版",
+  "recommended": true,
+  "summary": "当前稳定版 · 推荐用于正式项目",
+  "changes": ["统一 C4D、Blender 组件与下载包版本号，解决安装新版后重复提示更新的问题。", "统一跨软件缓存路径、启动注册及自动粘贴逻辑，提升 Blender 扩展模式的稳定性。", "保留 V3.15 灯光尺寸修复及灯光贴图统一烘焙功能。"],
+  "note": "升级前请手动删除旧插件目录，再安装新版并重启软件，不建议直接覆盖。"
+}];
 const {
   useState: useState2,
   useEffect: useEffect2
@@ -248,6 +271,8 @@ const sections = [{
 }];
 function DocsPage() {
   const [active, setActive] = useState2('guide');
+  const stableRelease = CHANGELOG_ENTRIES.find(entry => entry.recommended);
+  const latestRelease = CHANGELOG_ENTRIES.find(entry => entry.latest);
   useEffect2(() => {
     const els = sections.map(s => document.getElementById(s.id)).filter(Boolean);
     const io = new IntersectionObserver(entries => {
@@ -259,18 +284,17 @@ function DocsPage() {
       threshold: 0
     });
     els.forEach(el => io.observe(el));
+    const requested = location.hash.slice(1);
+    if (sections.some(s => s.id === requested)) {
+      const el = document.getElementById(requested);
+      if (el) el.scrollIntoView({
+        block: 'start',
+        behavior: 'instant'
+      });
+      setActive(requested);
+    }
     return () => io.disconnect();
   }, []);
-  const scrollTo = id => {
-    const el = document.getElementById(id);
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.scrollY - 100;
-      window.scrollTo({
-        top: y,
-        behavior: 'smooth'
-      });
-    }
-  };
   return React.createElement(React.Fragment, null, React.createElement(SubNav, {
     current: "\u6587\u6863"
   }), React.createElement("section", {
@@ -299,11 +323,7 @@ function DocsPage() {
   }, sections.map(s => React.createElement("a", {
     key: s.id,
     className: active === s.id ? 'active cn' : 'cn',
-    href: `#${s.id}`,
-    onClick: e => {
-      e.preventDefault();
-      scrollTo(s.id);
-    }
+    href: `#${s.id}`
   }, s.label)))), React.createElement("div", {
     className: "docs-content"
   }, React.createElement("div", {
@@ -319,19 +339,9 @@ function DocsPage() {
     className: "cn"
   }, "\u5B89\u88C5"), React.createElement("ul", null, React.createElement("li", {
     className: "cn"
-  }, "Cinema 4D\uFF1AR21+\uFF1B\u63D2\u4EF6\u76EE\u5F55\u793A\u4F8B ", React.createElement("span", {
-    className: "code"
-  }, "C:\\Program Files\\Maxon Cinema 4D 2024\\plugins"), "\uFF08\u65E0\u76EE\u5F55\u5219\u65B0\u5EFA\uFF0C\u5EFA\u8BAE\u7CFB\u7EDF\u76D8\uFF09"), React.createElement("li", {
+  }, "Cinema 4D\uFF1A\u7A33\u5B9A\u7248 V3.16 \u652F\u6301 2023\u20132026\uFF0C\u6839\u636E\u7248\u672C\u5C06\u63D2\u4EF6\u5B89\u88C5\u81F3 Cinema 4D plugins \u76EE\u5F55\u3002"), React.createElement("li", {
     className: "cn"
-  }, "Blender\uFF1A3.3+\uFF1B\u504F\u597D\u8BBE\u7F6E \u2192 \u4ECE\u78C1\u76D8\u5B89\u88C5\uFF0C\u76F4\u63A5\u9009\u62E9\u538B\u7F29\u5305\uFF08\u65E0\u9700\u89E3\u538B\uFF09")), React.createElement("h3", {
-    className: "cn"
-  }, "\u6FC0\u6D3B"), React.createElement("ul", null, React.createElement("li", {
-    className: "cn"
-  }, "\u4EBA\u5DE5\u6FC0\u6D3B\uFF1A\u63D0\u4F9B\u8BA2\u5355\u53F7\uFF0C\u4EBA\u5DE5\u4E0B\u53D1\u8BB8\u53EF\u8BC1"), React.createElement("li", {
-    className: "cn"
-  }, "\u90AE\u7BB1\u6FC0\u6D3B\uFF08\u63A8\u8350\uFF09\uFF1A\u53D1\u9001\u6FC0\u6D3B\u7801\u5230 ", React.createElement("span", {
-    className: "code"
-  }, "qq475519905@gmail.com"), "\uFF08\u6807\u9898\u4E3A\u8BA2\u5355\u53F7\uFF09\uFF0C\u6536\u5230\u8BB8\u53EF\u8BC1\u540E\u91CD\u542F\u8F6F\u4EF6")), React.createElement("h3", {
+  }, "Blender\uFF1A\u7A33\u5B9A\u7248 V3.16 \u652F\u6301 3.3\u20135.3\uFF1B\u5728\u504F\u597D\u8BBE\u7F6E\u4E2D\u5B89\u88C5\u5BF9\u5E94\u7248\u672C\u7684\u63D2\u4EF6 ZIP\uFF0C\u6309\u968F\u5305\u6307\u5357\u542F\u7528\u3002")), React.createElement("h3", {
     className: "cn"
   }, "\u9996\u6B21\u4E0A\u624B"), React.createElement("ul", null, React.createElement("li", {
     className: "cn"
@@ -412,11 +422,11 @@ function DocsPage() {
     className: "cn"
   }, "\u8D44\u6E90\u4E0E\u652F\u6301"), React.createElement("ul", null, React.createElement("li", {
     className: "cn"
-  }, "\u4E0B\u8F7D\u9875\uFF1A", React.createElement("a", {
-    href: "Download.html"
-  }, "Download.html")), React.createElement("li", {
+  }, "\u5B98\u65B9\u4E0B\u8F7D\uFF1A", React.createElement("a", {
+    href: "https://activate.synctools.cn/download"
+  }, "\u8FDB\u5165\u81EA\u52A9\u4E0B\u8F7D\u4E2D\u5FC3 \u2192")), React.createElement("li", {
     className: "cn"
-  }, "\u8054\u7CFB\u652F\u6301\uFF1A\u7F51\u7AD9\u5E95\u90E8\u8054\u7CFB\u65B9\u5F0F\u6216\u7528\u6237\u4E2D\u5FC3\"\u5BA2\u670D\u652F\u6301\"\u5165\u53E3"), React.createElement("li", {
+  }, "\u4E0B\u8F7D\u8BF4\u660E\uFF1A\u6309\u9875\u9762\u63D0\u793A\u586B\u5199\u8BA2\u5355\u4FE1\u606F\u5E76\u9A8C\u8BC1\uFF0C\u83B7\u53D6\u4E0E\u8BA2\u5355\u6743\u9650\u5339\u914D\u7684\u5B89\u88C5\u5305\u3002"), React.createElement("li", {
     className: "cn"
   }, "\u793E\u533A\u4E0E\u793A\u4F8B\uFF1A\u5373\u5C06\u4E0A\u7EBF\uFF0C\u656C\u8BF7\u671F\u5F85"))), React.createElement("div", {
     className: "doc-panel",
@@ -425,10 +435,33 @@ function DocsPage() {
     className: "cn"
   }, "\u66F4\u65B0\u65E5\u5FD7"), React.createElement("p", {
     className: "cn"
-  }, React.createElement("a", {
-    href: "https://www.yuque.com/shouwangxingkong-0p4w3/ldvruc/gmd4pud4fu2vz30z",
-    target: "_blank",
-    rel: "noopener"
-  }, "\u67E5\u770B\u6700\u65B0\u66F4\u65B0\u65E5\u5FD7 \u2192"))))))), React.createElement(SubFooter, null));
+  }, "\u6700\u8FD1\u56DB\u4E2A\u7248\u672C\u7684\u66F4\u65B0\u5185\u5BB9\u3002\u6B63\u5F0F\u9879\u76EE\u5EFA\u8BAE\u4F18\u5148\u4F7F\u7528\u7A33\u5B9A\u7248\uFF1B\u8BD5\u9A8C\u7248\u8BF7\u5148\u5907\u4EFD\u5DE5\u7A0B\u5E76\u6309\u5B89\u88C5\u5305\u8BF4\u660E\u5347\u7EA7\u3002"), React.createElement("div", {
+    className: "release-overview"
+  }, React.createElement("div", null, React.createElement("span", {
+    className: "release-badge stable"
+  }, "\u63A8\u8350\u7A33\u5B9A\u7248"), React.createElement("strong", null, stableRelease.version)), React.createElement("div", null, React.createElement("span", {
+    className: "release-badge experimental"
+  }, "\u6700\u65B0\u8BD5\u9A8C\u7248"), React.createElement("strong", null, latestRelease.version)), React.createElement("a", {
+    className: "btn btn-primary",
+    href: "https://activate.synctools.cn/download"
+  }, "\u524D\u5F80\u5B98\u65B9\u4E0B\u8F7D \u2192")), React.createElement("div", {
+    className: "release-list"
+  }, CHANGELOG_ENTRIES.map(entry => React.createElement("article", {
+    className: "release-entry",
+    key: entry.version
+  }, React.createElement("div", {
+    className: "release-heading"
+  }, React.createElement("h3", {
+    className: "release-version"
+  }, entry.version), React.createElement("span", {
+    className: `release-badge ${entry.recommended ? 'stable' : 'experimental'}`
+  }, entry.recommended ? '推荐稳定版' : entry.latest ? '最新试验版' : entry.channel)), React.createElement("h4", {
+    className: "cn release-summary"
+  }, entry.summary), React.createElement("ul", null, entry.changes.map((change, i) => React.createElement("li", {
+    className: "cn",
+    key: i
+  }, change))), entry.note && React.createElement("p", {
+    className: "release-note cn"
+  }, entry.note))))))))), React.createElement(SubFooter, null));
 }
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(DocsPage, null));

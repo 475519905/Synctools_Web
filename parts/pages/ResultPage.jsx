@@ -30,7 +30,7 @@ function ResultPage() {
           </div>
 
           <div className="result-actions">
-            <a className="btn btn-accent" href="Download.html">前往下载</a>
+            <a className="btn btn-accent" href="https://activate.synctools.cn/download">前往下载</a>
             <a className="btn btn-ghost" href="Account.html">查看用户中心</a>
           </div>
         </div>

@@ -184,7 +184,7 @@ function Footer() {
               <a href="#features">Features</a>
               <a href="#pricing">Pricing</a>
               <a href="Store.html">授权方案</a>
-              <a href="Download.html">下载中心</a>
+              <a href="https://activate.synctools.cn/download">下载中心</a>
             </div>
           </div>
           <div>
@@ -203,7 +203,8 @@ function Footer() {
             <h4>Resources</h4>
             <div className="links">
               <a href="Docs.html">文档中心</a>
-              <a href="Download.html">下载插件</a>
+              <a href="Docs.html#changelog">更新日志</a>
+              <a href="https://activate.synctools.cn/download">下载插件</a>
               <a href="https://sync-tools.taobao.com/">官方商城</a>
               <a href="Privacy.html">隐私说明</a>
             </div>

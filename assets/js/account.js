@@ -62,7 +62,7 @@ function SubNav({
     href: 'Docs.html',
     label: '文档'
   }, {
-    href: 'Download.html',
+    href: 'https://activate.synctools.cn/download',
     label: '下载'
   }];
   return React.createElement("nav", {
@@ -185,7 +185,7 @@ function SubFooter() {
   }, "\u9996\u9875"), React.createElement("a", {
     href: "Store.html"
   }, "\u5546\u5E97"), React.createElement("a", {
-    href: "Download.html"
+    href: "https://activate.synctools.cn/download"
   }, "\u4E0B\u8F7D"), React.createElement("a", {
     href: "Docs.html"
   }, "\u6587\u6863"))), React.createElement("div", null, React.createElement("h4", null, "Resources"), React.createElement("div", {
@@ -193,16 +193,14 @@ function SubFooter() {
   }, React.createElement("a", {
     href: "Docs.html"
   }, "\u6587\u6863\u4E2D\u5FC3"), React.createElement("a", {
-    href: "#"
-  }, "\u793E\u533A"), React.createElement("a", {
-    href: "#"
+    href: "Docs.html#changelog"
   }, "\u66F4\u65B0\u65E5\u5FD7"))), React.createElement("div", null, React.createElement("h4", null, "Account"), React.createElement("div", {
     className: "links"
   }, React.createElement("a", {
     href: "Account.html"
   }, "\u7528\u6237\u4E2D\u5FC3"), React.createElement("a", {
-    href: "#"
-  }, "\u8054\u7CFB\u652F\u6301")))), React.createElement("div", {
+    href: "Docs.html#resources"
+  }, "\u8D44\u6E90\u4E0E\u652F\u6301")))), React.createElement("div", {
     className: "footer-bottom"
   }, React.createElement("div", null, "\xA9 2026 SyncTools \xB7 All rights reserved"), React.createElement("div", null, "v3.0.4"))));
 }

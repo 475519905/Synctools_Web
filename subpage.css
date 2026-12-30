@@ -408,3 +408,30 @@
   .quick-grid { grid-template-columns: 1fr; }
   .pay-methods { grid-template-columns: 1fr; }
 }
+
+/* Version history: show release channels and full notes inline. */
+.doc-panel[id] { scroll-margin-top: 92px; }
+.release-overview {
+  margin: 24px 0; display: flex; flex-wrap: wrap;
+  align-items: center; gap: 14px; padding: 18px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--bg-elev);
+}
+.release-overview > div { display: flex; align-items: flex-start; flex-direction: column; gap: 6px; min-width: 110px; flex: 1; }
+.release-overview strong { font: 700 23px/1.2 var(--font-display); color: var(--fg); }
+.release-overview .btn { padding: 10px 16px; font-size: 13px; min-height: auto; flex-shrink: 0; }
+.release-badge { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 999px; font-size: 11px; line-height: 1.35; font-weight: 700; white-space: nowrap; }
+.release-badge.stable { color: #227341; background: rgba(46, 160, 85, .12); }
+.release-badge.experimental { color: var(--accent); background: rgba(139,92,246,.14); }
+.release-list { display: grid; gap: 16px; }
+.release-entry { padding: 20px; border: 1px solid var(--line); background: var(--bg-card); border-radius: 12px; }
+.release-heading { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.docs-content .release-entry .release-version { font-family: var(--font-display); font-size: 25px; line-height: 1.15; margin: 0; }
+.docs-content .release-entry .release-summary { font-size: 15px; line-height: 1.6; margin-top: 10px; margin-bottom: 8px; }
+.docs-content .release-entry ul { margin: 8px 0 0; }
+.docs-content .release-entry .release-note { border-left: 2px solid var(--accent); color: var(--fg-dim); background: var(--bg-elev); margin-top: 16px; padding: 10px 12px; border-radius: 0 6px 6px 0; font-size: 13px; }
+@media (max-width: 720px) {
+  .release-overview .btn { width: 100%; justify-content: center; }
+  .release-entry { padding: 16px; }
+}
+/* Document link styles must not override the high-contrast CTA. */
+.docs-content .release-overview .btn-primary { color: var(--bg); text-decoration: none; }

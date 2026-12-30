@@ -1,3 +1,4 @@
+/* global CHANGELOG_ENTRIES */
 const { useState: useState2, useEffect: useEffect2 } = React;
 
 const sections = [
@@ -12,6 +13,8 @@ const sections = [
 
 function DocsPage() {
   const [active, setActive] = useState2('guide');
+  const stableRelease = CHANGELOG_ENTRIES.find(entry => entry.recommended);
+  const latestRelease = CHANGELOG_ENTRIES.find(entry => entry.latest);
 
   useEffect2(() => {
     const els = sections.map(s => document.getElementById(s.id)).filter(Boolean);
@@ -19,16 +22,14 @@ function DocsPage() {
       entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
     }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
     els.forEach(el => io.observe(el));
+    const requested = location.hash.slice(1);
+    if (sections.some(s => s.id === requested)) {
+      const el = document.getElementById(requested);
+      if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+      setActive(requested);
+    }
     return () => io.disconnect();
   }, []);
-
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.scrollY - 100;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  };
 
   return (
     <>
@@ -46,7 +47,7 @@ function DocsPage() {
             <aside className="docs-sidebar">
               <nav className="docs-toc">
                 {sections.map(s => (
-                  <a key={s.id} className={active === s.id ? 'active cn' : 'cn'} href={`#${s.id}`} onClick={(e) => { e.preventDefault(); scrollTo(s.id); }}>
+                  <a key={s.id} className={active === s.id ? 'active cn' : 'cn'} href={`#${s.id}`}>
                     {s.label}
                   </a>
                 ))}
@@ -60,13 +61,8 @@ function DocsPage() {
                 <p className="cn">SyncTools 采用统一数据交换协议，支持多 DCC 间的双向互导与跨平台协作。</p>
                 <h3 className="cn">安装</h3>
                 <ul>
-                  <li className="cn">Cinema 4D：R21+；插件目录示例 <span className="code">C:\Program Files\Maxon Cinema 4D 2024\plugins</span>（无目录则新建，建议系统盘）</li>
-                  <li className="cn">Blender：3.3+；偏好设置 → 从磁盘安装，直接选择压缩包（无需解压）</li>
-                </ul>
-                <h3 className="cn">激活</h3>
-                <ul>
-                  <li className="cn">人工激活：提供订单号，人工下发许可证</li>
-                  <li className="cn">邮箱激活（推荐）：发送激活码到 <span className="code">qq475519905@gmail.com</span>（标题为订单号），收到许可证后重启软件</li>
+                  <li className="cn">Cinema 4D：稳定版 V3.16 支持 2023–2026，根据版本将插件安装至 Cinema 4D plugins 目录。</li>
+                  <li className="cn">Blender：稳定版 V3.16 支持 3.3–5.3；在偏好设置中安装对应版本的插件 ZIP，按随包指南启用。</li>
                 </ul>
                 <h3 className="cn">首次上手</h3>
                 <ul>
@@ -126,15 +122,33 @@ function DocsPage() {
               <div className="doc-panel" id="resources">
                 <h2 className="cn">资源与支持</h2>
                 <ul>
-                  <li className="cn">下载页：<a href="Download.html">Download.html</a></li>
-                  <li className="cn">联系支持：网站底部联系方式或用户中心"客服支持"入口</li>
+                  <li className="cn">官方下载：<a href="https://activate.synctools.cn/download">进入自助下载中心 →</a></li>
+                  <li className="cn">下载说明：按页面提示填写订单信息并验证，获取与订单权限匹配的安装包。</li>
                   <li className="cn">社区与示例：即将上线，敬请期待</li>
                 </ul>
               </div>
 
               <div className="doc-panel" id="changelog">
                 <h2 className="cn">更新日志</h2>
-                <p className="cn"><a href="https://www.yuque.com/shouwangxingkong-0p4w3/ldvruc/gmd4pud4fu2vz30z" target="_blank" rel="noopener">查看最新更新日志 →</a></p>
+                <p className="cn">最近四个版本的更新内容。正式项目建议优先使用稳定版；试验版请先备份工程并按安装包说明升级。</p>
+                <div className="release-overview">
+                  <div><span className="release-badge stable">推荐稳定版</span><strong>{stableRelease.version}</strong></div>
+                  <div><span className="release-badge experimental">最新试验版</span><strong>{latestRelease.version}</strong></div>
+                  <a className="btn btn-primary" href="https://activate.synctools.cn/download">前往官方下载 →</a>
+                </div>
+                <div className="release-list">
+                  {CHANGELOG_ENTRIES.map(entry => (
+                    <article className="release-entry" key={entry.version}>
+                      <div className="release-heading">
+                        <h3 className="release-version">{entry.version}</h3>
+                        <span className={`release-badge ${entry.recommended ? 'stable' : 'experimental'}`}>{entry.recommended ? '推荐稳定版' : entry.latest ? '最新试验版' : entry.channel}</span>
+                      </div>
+                      <h4 className="cn release-summary">{entry.summary}</h4>
+                      <ul>{entry.changes.map((change, i) => <li className="cn" key={i}>{change}</li>)}</ul>
+                      {entry.note && <p className="release-note cn">{entry.note}</p>}
+                    </article>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

@@ -56,6 +56,7 @@ function Nav() {
           <a href="#testimonials">评价</a>
           <a href="#pricing">定价</a>
           <a href="Docs.html">文档</a>
+          <a href="https://activate.synctools.cn/download">下载</a>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <a className="btn btn-primary hide-mobile" href={buyUrl}>Buy Now →</a>
@@ -70,6 +71,7 @@ function Nav() {
           <a href="#testimonials" onClick={() => setMenuOpen(false)}>评价</a>
           <a href="#pricing" onClick={() => setMenuOpen(false)}>定价</a>
           <a href="Docs.html">文档</a>
+          <a href="https://activate.synctools.cn/download">下载</a>
           <a href="Store.html">商店</a>
           <a href={buyUrl} style={{ color: 'var(--accent)', fontWeight: 600 }}>Buy Now →</a>
         </div>

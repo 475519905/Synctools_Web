@@ -10,6 +10,7 @@ const products = JSON.parse(fs.readFileSync(path.join(root, 'content/products.js
 const site = 'https://synctools.cn';
 const prefix = '../../';
 const store = 'https://sync-tools.taobao.com/';
+const download = 'https://activate.synctools.cn/download';
 const suite = 'https://synctools.gumroad.com/l/gpsyoj';
 const check = process.argv.includes('--check');
 const fingerprint = file => createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex').slice(0, 12);
@@ -22,13 +23,13 @@ const url = p => site + '/products/' + p.slug + '/';
 const href = p => prefix + 'products/' + p.slug + '/';
 const logo = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8" cy="12" r="6" stroke="var(--accent)" stroke-width="2"/><circle cx="16" cy="12" r="6" stroke="currentColor" stroke-width="2" opacity=".6"/><circle cx="12" cy="12" r="1.6" fill="var(--accent)"/></svg>`;
 const arrow = '<span aria-hidden="true">→</span>';
-const link = (pathname) => prefix + pathname;
+const link = (pathname) => pathname.startsWith('https://') ? pathname : prefix + pathname;
 const navLinks = [
   ['', '首页'],
   ['#products', '产品'],
   ['Store.html', '商店'],
   ['Docs.html', '文档'],
-  ['Download.html', '下载']
+  [download, '下载']
 ];
 const nav = navLinks.map(([p, label]) => `<a href="${link(p)}">${label}</a>`).join('\n          ');
 const brand = `<a href="${prefix}" class="logo product-home" aria-label="SyncTools 首页"><span class="logo-mark">${logo}</span>SyncTools<span class="mono product-brand-tag">PRO</span></a>`;
@@ -117,7 +118,7 @@ function productPage(p) {
               <a class="btn btn-primary" href="${link('Store.html')}">查看授权方案 ${arrow}</a>
               <a class="btn btn-ghost" href="#workflow">了解使用流程 ${arrow}</a>
             </div>
-            <div class="product-hero-links"><a href="${link('Docs.html')}">安装与文档</a><a href="${E(p.official)}">完整产品说明 ↗</a></div>
+            <div class="product-hero-links"><a href="${link('Docs.html')}">安装与文档</a><a href="${download}">官方下载 ↗</a><a href="${E(p.official)}">完整产品说明 ↗</a></div>
           </div>
           <div class="product-route" aria-label="SyncTools 工作流示意图">
             <div class="product-route-head"><span class="mono">01 / DATA EXCHANGE</span><span class="product-route-status"><span></span> COPY / PASTE</span></div>
@@ -195,7 +196,7 @@ function productPage(p) {
       <div class="footer-grid">
         <div class="footer-brand">${brand}<p class="tag cn">Transforming everything has never been so simple. 无界衔接，此刻连接世界。</p></div>
         <div><h4>Connectors</h4><div class="links">${directory}</div></div>
-        <div><h4>Resources</h4><div class="links"><a href="${link('Docs.html')}">文档中心</a><a href="${link('Download.html')}">下载中心</a><a href="${link('Store.html')}">授权方案</a></div></div>
+        <div><h4>Resources</h4><div class="links"><a href="${link('Docs.html')}">文档中心</a><a href="${download}">官方下载</a><a href="${link('Docs.html#changelog')}">更新日志</a><a href="${link('Store.html')}">授权方案</a></div></div>
         <div><h4>Official</h4><div class="links"><a href="${store}">官方商城</a><a href="${suite}">DCC 集成套件</a><a href="${prefix}">返回首页</a></div></div>
       </div>
       <div class="footer-bottom"><div>© 2026 SyncTools · All rights reserved</div><div>Built with care for 3D artists</div></div>
@@ -224,7 +225,6 @@ output('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>${site}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>${site}/Store.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>${site}/Docs.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>${site}/Download.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 ${products.map(p => `  <url><loc>${url(p)}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`).join('\n')}
 </urlset>
 `);

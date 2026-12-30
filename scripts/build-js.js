@@ -80,6 +80,35 @@ function refreshAssetURLs() {
   }
 }
 
+function escapeHTML(text) {
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Share a single release-note source between the interactive document and its
+// readable static fallback. Do not include private document links or metadata.
+function refreshChangelogFallback(entries) {
+  const file = 'Docs.html';
+  const original = read(file);
+  const releaseHTML = entries.map(entry => {
+    const status = entry.recommended ? '推荐稳定版' : entry.latest ? '最新试验版' : entry.channel;
+    return '      <article><h3>' + escapeHTML(entry.version + '（' + status + '）') + '</h3><p>' + escapeHTML(entry.summary) + '</p><ul>' +
+      entry.changes.map(change => '<li>' + escapeHTML(change) + '</li>').join('') +
+      '</ul>' + (entry.note ? '<p>' + escapeHTML(entry.note) + '</p>' : '') + '</article>';
+  }).join('\n');
+  const marker = /<!-- CHANGELOG_FALLBACK_START -->[\s\S]*?<!-- CHANGELOG_FALLBACK_END -->/;
+  if (!marker.test(original)) throw new Error('Docs.html changelog fallback markers not found');
+  fs.writeFileSync(file, original.replace(marker, [
+    '<!-- CHANGELOG_FALLBACK_START -->',
+    '    <section id="changelog">',
+    '      <h2>更新日志</h2>',
+    '      <p>稳定版 ' + escapeHTML(entries.find(x => x.recommended).version) + ' · 最新试验版 ' + escapeHTML(entries.find(x => x.latest).version) + '。</p>',
+    releaseHTML,
+    '      <p><a href="https://activate.synctools.cn/download">前往官方下载</a></p>',
+    '    </section>',
+    '    <!-- CHANGELOG_FALLBACK_END -->'
+  ].join('\n')));
+}
+
 async function main() {
   const Babel = await loadBabel();
 
@@ -91,6 +120,8 @@ async function main() {
   ]);
 
   const subShared = read('parts/SubShared.jsx');
+  const changelogEntries = JSON.parse(read('content/changelog.json'));
+  refreshChangelogFallback(changelogEntries);
   for (const [source, js] of [
     ['parts/pages/AccountPage.jsx', 'account.js'],
     ['parts/pages/DocsPage.jsx', 'docs.js'],
@@ -101,6 +132,7 @@ async function main() {
   ]) {
     compile(Babel, `assets/js/${js}`, [
       ['parts/SubShared.jsx', subShared],
+      ...(source === 'parts/pages/DocsPage.jsx' ? [['content/changelog.json', 'const CHANGELOG_ENTRIES = ' + JSON.stringify(changelogEntries) + ';']] : []),
       [source, read(source)],
     ]);
   }

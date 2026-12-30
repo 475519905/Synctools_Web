@@ -1,0 +1,47 @@
+[
+  {
+    "version": "V3.2.2",
+    "channel": "试验版",
+    "latest": true,
+    "summary": "Blender → Cinema 4D 灯光迁移修复",
+    "changes": [
+      "修复标准模式下灯光过曝和灯面尺寸异常，改善区域光、聚光灯、点光源、太阳光的亮度以及矩形、圆形灯面尺寸还原。",
+      "改善带多级父对象变换或关键帧的灯光位置、缩放和动画曲线，并自动清理临时灯光缓存。"
+    ],
+    "note": "升级前先备份工程；建议 Blender 与 C4D 两端一同升级并重启，再重新导出。"
+  },
+  {
+    "version": "V3.2.1",
+    "channel": "试验版",
+    "summary": "FBX 导出稳定性及 Octane 材质增强",
+    "changes": [
+      "修复 C4D FBX 导出的识别异常，优化多对象去重，减少复杂场景的重复与漏导。",
+      "优化非 UVW 投射材质的临时 UVW 处理，导出后自动清理，降低贴图错位。",
+      "新增 Octane Flakes、Edge Tint、圆角到倒角和灰度单色贴图模式的转换支持。",
+      "修复 C4D 与 Blender 对 3.2.x 更新版本的识别问题。"
+    ]
+  },
+  {
+    "version": "V3.20",
+    "channel": "试验版",
+    "summary": "全新跨平台原生核心",
+    "changes": [
+      "切换至跨平台原生核心，适配 Windows、macOS Intel / Apple Silicon 和中文用户名路径；Blender 端 SyncTools、Octane、Redshift 三个扩展免激活。",
+      "扩充 Redshift 材质与灯光转换，覆盖常见嵌套组、数学及混合节点、噪波、菲涅尔、渐变、法线贴图和无限光。",
+      "优化 Octane 色彩空间、渐变、Falloff、Universal 及嵌套混合材质处理，补充法线和多种贴图投射。",
+      "修复 Quick / Beta 快速模式偶发错误，以及 Blender 4.2 / 5.x 扩展的版本号读取问题。"
+    ]
+  },
+  {
+    "version": "V3.16",
+    "channel": "稳定版",
+    "recommended": true,
+    "summary": "当前稳定版 · 推荐用于正式项目",
+    "changes": [
+      "统一 C4D、Blender 组件与下载包版本号，解决安装新版后重复提示更新的问题。",
+      "统一跨软件缓存路径、启动注册及自动粘贴逻辑，提升 Blender 扩展模式的稳定性。",
+      "保留 V3.15 灯光尺寸修复及灯光贴图统一烘焙功能。"
+    ],
+    "note": "升级前请手动删除旧插件目录，再安装新版并重启软件，不建议直接覆盖。"
+  }
+]

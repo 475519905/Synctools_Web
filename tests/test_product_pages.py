@@ -92,6 +92,33 @@ class ProductPageTests(unittest.TestCase):
         self.assertNotIn("<QQLoginButton", (ROOT / "parts/SubShared.jsx").read_text())
         self.assertIn("<QQLoginButton", (ROOT / "parts/pages/AccountPage.jsx").read_text())
 
+    def test_download_routes_and_changelog(self):
+        download = "https://activate.synctools.cn/download"
+        legacy = Page(ROOT / "Download.html")
+        self.assertEqual(legacy.meta("robots"), "noindex,follow")
+        self.assertEqual([x["href"] for x in legacy.attrs("link") if x.get("rel") == "canonical"], [download])
+        self.assertIn(download, legacy.anchors)
+        self.assertIn({"http-equiv": "refresh", "content": "0; url=" + download}, legacy.attrs("meta"))
+        entries = json.loads((ROOT / "content/changelog.json").read_text())
+        self.assertEqual(len(entries), 4)
+        docs = Page(ROOT / "Docs.html")
+        self.assertIn("changelog", docs.ids)
+        for entry in entries:
+            self.assertIn(entry["version"], docs.text)
+            for change in entry["changes"]:
+                self.assertIn(change, docs.text)
+        source = (ROOT / "parts/pages/DocsPage.jsx").read_text()
+        guide = source.split('id="guide"', 1)[1].split('id="features"', 1)[0]
+        self.assertNotIn("激活", guide)
+        self.assertNotIn("yuque.com", source)
+        self.assertIn("CHANGELOG_ENTRIES", source)
+        for path in [ROOT / "index.html", ROOT / "Docs.html", *list((ROOT / "products").glob("*/index.html"))]:
+            page = Page(path)
+            self.assertIn(download, page.anchors)
+            self.assertFalse(any("Download.html" in link for link in page.anchors))
+        sitemap = {el.text for el in ET.parse(ROOT / "sitemap.xml").findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+        self.assertNotIn(BASE + "/Download.html", sitemap)
+
     def test_product_pages_have_unique_indexable_metadata_and_content(self):
         titles, descriptions, canonicals = set(), set(), set()
         for p in PRODUCTS:
@@ -138,7 +165,7 @@ class ProductPageTests(unittest.TestCase):
         self.assertEqual(len(descriptions), len(PRODUCTS))
         sitemap = {el.text for el in ET.parse(ROOT / "sitemap.xml").findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
         self.assertTrue(canonicals.issubset(sitemap))
-        self.assertTrue({BASE + "/", BASE + "/Store.html", BASE + "/Docs.html", BASE + "/Download.html"}.issubset(sitemap))
+        self.assertTrue({BASE + "/", BASE + "/Store.html", BASE + "/Docs.html"}.issubset(sitemap))
 
 
 if __name__ == "__main__":

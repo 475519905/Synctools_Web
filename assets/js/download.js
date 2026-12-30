@@ -62,7 +62,7 @@ function SubNav({
     href: 'Docs.html',
     label: '文档'
   }, {
-    href: 'Download.html',
+    href: 'https://activate.synctools.cn/download',
     label: '下载'
   }];
   return React.createElement("nav", {
@@ -185,7 +185,7 @@ function SubFooter() {
   }, "\u9996\u9875"), React.createElement("a", {
     href: "Store.html"
   }, "\u5546\u5E97"), React.createElement("a", {
-    href: "Download.html"
+    href: "https://activate.synctools.cn/download"
   }, "\u4E0B\u8F7D"), React.createElement("a", {
     href: "Docs.html"
   }, "\u6587\u6863"))), React.createElement("div", null, React.createElement("h4", null, "Resources"), React.createElement("div", {
@@ -193,16 +193,14 @@ function SubFooter() {
   }, React.createElement("a", {
     href: "Docs.html"
   }, "\u6587\u6863\u4E2D\u5FC3"), React.createElement("a", {
-    href: "#"
-  }, "\u793E\u533A"), React.createElement("a", {
-    href: "#"
+    href: "Docs.html#changelog"
   }, "\u66F4\u65B0\u65E5\u5FD7"))), React.createElement("div", null, React.createElement("h4", null, "Account"), React.createElement("div", {
     className: "links"
   }, React.createElement("a", {
     href: "Account.html"
   }, "\u7528\u6237\u4E2D\u5FC3"), React.createElement("a", {
-    href: "#"
-  }, "\u8054\u7CFB\u652F\u6301")))), React.createElement("div", {
+    href: "Docs.html#resources"
+  }, "\u8D44\u6E90\u4E0E\u652F\u6301")))), React.createElement("div", {
     className: "footer-bottom"
   }, React.createElement("div", null, "\xA9 2026 SyncTools \xB7 All rights reserved"), React.createElement("div", null, "v3.0.4"))));
 }
@@ -221,109 +219,6 @@ Object.assign(window, {
   SubToast
 });
 function DownloadPage() {
-  const platforms = [{
-    name: 'Windows',
-    badge: '推荐',
-    desc: '支持 Windows 10/11（x64）。包含安装向导与自动更新。',
-    specs: ['独立安装包（.exe）', '自动检测并安装依赖', '与 C4D / Blender 等插件同步'],
-    icon: React.createElement("svg", {
-      viewBox: "0 0 24 24",
-      fill: "none",
-      style: {
-        width: 32,
-        height: 32
-      }
-    }, React.createElement("path", {
-      d: "M3 12l9-8v6h9v4h-9v6l-9-8z",
-      fill: "var(--accent)",
-      opacity: "0.8"
-    }), React.createElement("rect", {
-      x: "1",
-      y: "5",
-      width: "10",
-      height: "7",
-      fill: "var(--accent)"
-    }), React.createElement("rect", {
-      x: "1",
-      y: "13",
-      width: "10",
-      height: "7",
-      fill: "var(--accent)",
-      opacity: "0.7"
-    }), React.createElement("rect", {
-      x: "12",
-      y: "6",
-      width: "11",
-      height: "5.5",
-      fill: "var(--accent)",
-      opacity: "0.9"
-    }), React.createElement("rect", {
-      x: "12",
-      y: "12.5",
-      width: "11",
-      height: "5.5",
-      fill: "var(--accent)",
-      opacity: "0.6"
-    })),
-    primary: true
-  }, {
-    name: 'macOS',
-    desc: '支持 macOS 12+（Monterey 及以上），Apple Silicon 与 Intel 双架构。',
-    specs: ['通用应用（Universal .dmg）', '系统签名与隔离权限适配', '与 C4D / Blender 等插件同步'],
-    icon: React.createElement("svg", {
-      viewBox: "0 0 24 24",
-      fill: "none",
-      style: {
-        width: 32,
-        height: 32
-      }
-    }, React.createElement("path", {
-      d: "M18.7 8.2c-1 .6-1.7 1.7-1.6 2.8 1.2.1 2.3-.7 2.9-1.5.5-.7.9-1.7.8-2.7-1.1 0-2.1.6-2.1 1.4z",
-      fill: "var(--fg)"
-    }), React.createElement("path", {
-      d: "M17.1 11.2c-1.5 0-2.1 1-3.1 1s-2-.9-3.3-.9c-1.7 0-3.5 1.4-3.5 4.1 0 2.8 2.5 6 4 6 .8 0 1.7-.7 2.8-.7 1 0 1.7.7 2.7.7 1.8 0 3.4-3.3 3.4-3.3-2.2-1-2.6-4.3 0-5.9-.9-1-2-1-3-1z",
-      fill: "var(--fg)"
-    }))
-  }, {
-    name: 'Linux',
-    desc: '支持主流发行版（Ubuntu 20.04+ / CentOS 7+ / Rocky 等），提供 AppImage。',
-    specs: ['一体化 AppImage', '无需系统级安装', '与 C4D / Blender 等插件同步'],
-    icon: React.createElement("svg", {
-      viewBox: "0 0 24 24",
-      fill: "none",
-      style: {
-        width: 32,
-        height: 32
-      }
-    }, React.createElement("circle", {
-      cx: "12",
-      cy: "10",
-      r: "6",
-      fill: "var(--fg)",
-      opacity: "0.15"
-    }), React.createElement("circle", {
-      cx: "10",
-      cy: "9",
-      r: "1",
-      fill: "var(--fg)"
-    }), React.createElement("circle", {
-      cx: "14",
-      cy: "9",
-      r: "1",
-      fill: "var(--fg)"
-    }), React.createElement("path", {
-      d: "M9.5 12c0 0 1 2 2.5 2s2.5-2 2.5-2",
-      stroke: "var(--fg)",
-      strokeWidth: "1.2",
-      fill: "none"
-    }), React.createElement("path", {
-      d: "M8 16c-1 1-2 3-1 4s3 0 4-1M16 16c1 1 2 3 1 4s-3 0-4-1",
-      stroke: "var(--fg)",
-      strokeWidth: "1.5",
-      fill: "none",
-      strokeLinecap: "round"
-    }))
-  }];
   return React.createElement(React.Fragment, null, React.createElement(SubNav, {
     current: "\u4E0B\u8F7D"
   }), React.createElement("section", {
@@ -332,61 +227,28 @@ function DownloadPage() {
     className: "wrap"
   }, React.createElement("h1", {
     className: "cn"
-  }, "\u4E0B\u8F7D\u4E2D\u5FC3"), React.createElement("p", {
+  }, "\u5B98\u65B9\u63D2\u4EF6\u4E0B\u8F7D"), React.createElement("p", {
     className: "sub cn"
-  }, "\u9009\u62E9\u60A8\u7684\u5E73\u53F0\u5E76\u83B7\u53D6\u6700\u65B0\u7248\u672C"))), React.createElement("section", {
+  }, "\u901A\u8FC7\u5B98\u65B9\u81EA\u52A9\u4E0B\u8F7D\u5165\u53E3\u83B7\u53D6\u4E0E\u8BA2\u5355\u6743\u9650\u5339\u914D\u7684\u5B89\u88C5\u5305\u3002"))), React.createElement("section", {
     style: {
       paddingBottom: 80
     }
   }, React.createElement("div", {
     className: "wrap"
   }, React.createElement("div", {
-    className: "dl-grid"
-  }, platforms.map((p, i) => React.createElement("div", {
-    className: "dl-card",
-    key: i
-  }, React.createElement("div", {
-    className: "platform"
-  }, React.createElement("span", {
-    className: "icon"
-  }, p.icon), p.name, p.badge && React.createElement("span", {
-    style: {
-      background: 'var(--accent)',
-      color: '#120520',
-      padding: '2px 10px',
-      borderRadius: 999,
-      fontFamily: 'var(--font-mono)',
-      fontSize: 10,
-      fontWeight: 700,
-      letterSpacing: '0.08em'
-    }
-  }, p.badge)), React.createElement("p", {
-    className: "desc cn"
-  }, p.desc), React.createElement("div", {
-    className: "specs"
-  }, p.specs.map((s, j) => React.createElement("div", {
-    className: "spec cn",
-    key: j
-  }, s))), React.createElement("a", {
-    className: `${p.primary ? 'btn btn-accent' : 'btn btn-ghost'} card-btn`,
-    href: "#",
-    style: {
-      textAlign: 'center'
-    }
-  }, "\u7ACB\u5373\u4E0B\u8F7D")))), React.createElement("div", {
     className: "cta-banner"
   }, React.createElement("h3", {
     className: "cn"
-  }, "\u83B7\u53D6\u65E7\u7248\u672C\u4E0E\u589E\u91CF\u5305"), React.createElement("p", {
+  }, "\u8FDB\u5165\u81EA\u52A9\u4E0B\u8F7D\u4E2D\u5FC3"), React.createElement("p", {
     className: "cn"
-  }, "\u82E5\u60A8\u9700\u8981\u5386\u53F2\u7248\u672C\u3001\u79BB\u7EBF\u5B89\u88C5\u5305\u6216\u6821\u9A8C\u6587\u4EF6\uFF08SHA256\uFF09\uFF0C\u8BF7\u8BBF\u95EE\u5F52\u6863\u4E0B\u8F7D\u9875\u9762\u3002"), React.createElement("div", {
+  }, "\u7A33\u5B9A\u7248 V3.16 \xB7 \u6700\u65B0\u8BD5\u9A8C\u7248 V3.2.2\u3002\u8BF7\u9009\u62E9\u9002\u5408\u60A8\u9879\u76EE\u4E0E\u8F6F\u4EF6\u7248\u672C\u7684\u5B89\u88C5\u5305\u3002"), React.createElement("div", {
     className: "actions"
   }, React.createElement("a", {
     className: "btn btn-primary",
-    href: "#"
-  }, "\u5F52\u6863\u4E0B\u8F7D"), React.createElement("a", {
+    href: "https://activate.synctools.cn/download"
+  }, "\u524D\u5F80\u5B98\u65B9\u4E0B\u8F7D \u2192"), React.createElement("a", {
     className: "btn btn-ghost",
-    href: "#"
+    href: "Docs.html#changelog"
   }, "\u67E5\u770B\u66F4\u65B0\u65E5\u5FD7"))))), React.createElement(SubFooter, null));
 }
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(DownloadPage, null));
