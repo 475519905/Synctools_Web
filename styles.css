@@ -581,3 +581,27 @@ section { position: relative; }
 
 /* Official QQ Connect artwork at supplied native sizes. */
 @media(max-width:600px){.qq-official-login{width:120px;height:24px}.nav .logo .mono{display:none}}
+
+/* Clickable DCC product directory */
+#products { scroll-margin-top: 76px; }
+.rail-title { font-size: clamp(17px, 2vw, 22px); color: var(--fg); font-weight: 700; line-height: 1.4; }
+.rail-logo { position: relative; color: inherit; text-decoration: none; transition: background .2s, color .2s; }
+.rail-logo .name { text-align: center; line-height: 1.3; }
+.rail-logo:hover .name, .rail-logo:focus-visible .name { color: var(--accent); }
+.rail-logo:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; z-index: 1; background: var(--bg-card); }
+.rail-arrow { position: absolute; color: var(--fg-mute); font: 500 12px var(--font-mono); right: 10px; top: 8px; transition: color .2s, transform .2s; }
+.rail-logo:hover .rail-arrow, .rail-logo:focus-visible .rail-arrow { color: var(--accent); transform: translate(1px,-1px); }
+@media (max-width: 720px) {
+  .rail-arrow { font-size: 10px; right: 7px; top: 6px; }
+  .rail-logo .brand-mark { width: 34px; height: 34px; }
+  .rail-logo .name { font-size: 9px; }
+}
+/* Keep long connector names inside their grid cells at narrow widths. */
+.rail-logos { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.rail-logo { min-width: 0; }
+.rail-logo .name { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .rail-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .rail-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rail-logo { aspect-ratio: auto; min-height: 94px; }
+}

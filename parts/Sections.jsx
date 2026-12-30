@@ -183,26 +183,29 @@ function Footer() {
             <div className="links">
               <a href="#features">Features</a>
               <a href="#pricing">Pricing</a>
-              <a href="#">Changelog</a>
-              <a href="#">Roadmap</a>
+              <a href="Store.html">授权方案</a>
+              <a href="Download.html">下载中心</a>
+            </div>
+          </div>
+          <div>
+            <h4>Connectors</h4>
+            <div className="links">
+              <a href="products/cinema-4d/">Cinema 4D</a>
+              <a href="products/maya/">Maya</a>
+              <a href="products/blender/">Blender</a>
+              <a href="products/houdini/">Houdini</a>
+              <a href="products/3ds-max/">3ds Max</a>
+              <a href="products/unreal-engine/">Unreal Engine</a>
+              <a href="products/unity/">Unity</a>
             </div>
           </div>
           <div>
             <h4>Resources</h4>
             <div className="links">
-              <a href="#">Documentation</a>
-              <a href="#">Tutorials</a>
-              <a href="#">Community</a>
-              <a href="#">Support</a>
-            </div>
-          </div>
-          <div>
-            <h4>Company</h4>
-            <div className="links">
-              <a href="#">About</a>
-              <a href="#">Blog</a>
-              <a href="#">Press</a>
-              <a href="#">Contact</a>
+              <a href="Docs.html">文档中心</a>
+              <a href="Download.html">下载插件</a>
+              <a href="https://sync-tools.taobao.com/">官方商城</a>
+              <a href="Privacy.html">隐私说明</a>
             </div>
           </div>
         </div>

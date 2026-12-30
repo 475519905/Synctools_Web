@@ -1,10 +1,3 @@
-
-function QQLoginButton() {
-  const [user, setUser] = React.useState(null);
-  React.useEffect(() => { fetch('/api/auth/me', {credentials:'same-origin'}).then(r=>r.json()).then(d=>{if(d.authenticated)setUser(d.user);}).catch(()=>{}); }, []);
-  return user ? <a href="Account.html" aria-label="个人中心" style={{display:'inline-flex',alignItems:'center',gap:6}}>{user.avatar && <img src={user.avatar} width="28" height="28" alt="QQ头像" referrerPolicy="no-referrer" style={{borderRadius:'50%'}}/>}<span>{user.nickname}</span></a> : <a href="/api/auth/qq/start" aria-label="QQ登录" style={{display:'inline-flex',alignItems:'center',flexShrink:0}}><picture><source media="(max-width:600px)" srcSet="assets/images/qq-login-small.png"/><img className="qq-official-login" src="assets/images/qq-login.png" width="170" height="32" alt="QQ登录" style={{display:'block'}}/></picture></a>;
-}
-
 /* global React */
 const { useState, useEffect, useRef } = React;
 
@@ -51,12 +44,13 @@ function Nav() {
   return (
     <nav className="nav">
       <div className="wrap nav-inner">
-        <div className="logo">
+        <a className="logo" href="./" style={{ textDecoration: 'none', color: 'inherit' }}>
           <div className="logo-mark"><LogoMark /></div>
           SyncTools
           <span className="mono" style={{ color: 'var(--fg-mute)', marginLeft: 6 }}>v3.0</span>
-        </div>
+        </a>
         <div className="nav-links">
+          <a href="#products">产品</a>
           <a href="#features">功能</a>
           <a href="#stats">用户</a>
           <a href="#testimonials">评价</a>
@@ -64,13 +58,13 @@ function Nav() {
           <a href="Docs.html">文档</a>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <QQLoginButton />
           <a className="btn btn-primary hide-mobile" href={buyUrl}>Buy Now →</a>
-          <button className={`nav-burger ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(!menuOpen)} aria-label="菜单">
+          <button className={`nav-burger ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(!menuOpen)} aria-label="菜单" aria-expanded={menuOpen}>
             <span/><span/><span/>
           </button>
         </div>
         <div className={`nav-mobile-drawer ${menuOpen ? 'open' : ''}`}>
+          <a href="#products" onClick={() => setMenuOpen(false)}>产品</a>
           <a href="#features" onClick={() => setMenuOpen(false)}>功能</a>
           <a href="#stats" onClick={() => setMenuOpen(false)}>用户</a>
           <a href="#testimonials" onClick={() => setMenuOpen(false)}>评价</a>
@@ -204,7 +198,7 @@ function Hero() {
           </span>
         </h1>
         <p className="hero-sub cn">
-          高效的全平台转换工具 SyncTools，现已全新升级到 V3.0。新增骨骼、VFX、运动图形、几何节点等多种资产，快速导入复杂动画材质，帮助 3D 艺术家和设计师提升工作流效率。
+          SyncTools Pro 连接 Blender、Cinema 4D、Maya、Houdini、3ds Max、Unreal Engine 和 Unity。通过一键复制粘贴交换支持的模型、材质、灯光、相机与动画数据，减少跨软件重复导入导出，让 3D 创作流程顺畅衔接。
         </p>
         <div className="hero-cta">
           <a className="btn btn-primary" href={buyUrl}>Buy Now · -85% →</a>
@@ -225,61 +219,62 @@ function Hero() {
 function DccRail() {
   const dccs = [
     {
-      n: 'Cinema 4D', c: '#011a6a',
+      n: 'Cinema 4D', href: 'products/cinema-4d/', c: '#011a6a',
       svg: (
         <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#011a6a"/><path d="M20 10a10 10 0 1 0 9.5 13.2l-3.8-1.3a6 6 0 1 1 0-3.8L29.5 16.8A10 10 0 0 0 20 10z" fill="#fff"/></svg>
       )
     },
     {
-      n: 'Maya', c: '#0696d7',
+      n: 'Maya', href: 'products/maya/', c: '#0696d7',
       svg: (
         <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#0696d7"/><path d="M11 13l4 14h2l3-10 3 10h2l4-14h-3l-2 9-2.6-9h-2.8l-2.6 9-2-9z" fill="#fff"/></svg>
       )
     },
     {
-      n: 'Blender', c: '#ea7600',
+      n: 'Blender', href: 'products/blender/', c: '#ea7600',
       svg: (
         <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#1a1a1a"/><circle cx="20" cy="22" r="8" fill="#ea7600"/><circle cx="20" cy="22" r="4" fill="#fff"/><circle cx="18.5" cy="20.5" r="1.2" fill="#1a1a1a"/></svg>
       )
     },
     {
-      n: 'Houdini', c: '#ff4713',
+      n: 'Houdini', href: 'products/houdini/', c: '#ff4713',
       svg: (
         <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#ff4713"/><path d="M12 12h6v6h-6zm10 0h6v6h-6zM12 22h6v6h-6zm10 0h6v6h-6z" fill="#fff"/><path d="M18 18h4v4h-4z" fill="#fff"/></svg>
       )
     },
     {
-      n: '3ds Max', c: '#1f9ed9',
+      n: '3ds Max', href: 'products/3ds-max/', c: '#1f9ed9',
       svg: (
         <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#1f9ed9"/><text x="20" y="25" fontFamily="var(--font-display)" fontSize="13" fontWeight="800" fill="#fff" textAnchor="middle" letterSpacing="-0.5">3ds</text></svg>
       )
     },
     {
-      n: 'Unreal Engine', c: '#0e1013',
+      n: 'Unreal Engine', href: 'products/unreal-engine/', c: '#0e1013',
       svg: (
         <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#0e1013"/><circle cx="20" cy="20" r="10" fill="none" stroke="#fff" strokeWidth="1.5"/><path d="M15 15v8l5-2 5 2v-8" fill="none" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round"/><circle cx="20" cy="19" r="1.5" fill="#fff"/></svg>
       )
     },
     {
-      n: 'Unity', c: '#111',
+      n: 'Unity', href: 'products/unity/', c: '#111',
       svg: (
         <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#111"/><g transform="translate(20 20)"><path d="M0-9 L7.8-4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8-4.5 Z" fill="none" stroke="#fff" strokeWidth="1.3"/><path d="M0-9 L7.8 4.5 M0-9 L-7.8 4.5 M-7.8-4.5 L7.8 4.5 M7.8-4.5 L-7.8 4.5 M0 9 L0-3" stroke="#fff" strokeWidth="0.8" opacity="0.6"/></g></svg>
       )
     },
   ];
   return (
-    <section className="rail">
+    <section className="rail" id="products" aria-labelledby="product-rail-title">
       <div className="wrap">
         <div className="rail-head">
-          <div className="mono">&nbsp;</div>
-          <div className="mono">全 DCC 流式协作 · 主流渲染器支持</div>
+          <h2 className="rail-title cn" id="product-rail-title">探索 SyncTools 软件连接器</h2>
+          <div className="mono">全 DCC 流式协作 · 点击查看产品</div>
         </div>
         <div className="rail-logos">
           {dccs.map((d, i) => (
-            <div className="rail-logo" key={i}>
-              <div className="brand-mark">{d.svg}</div>
+            <a className="rail-logo" href={d.href} key={i} aria-label={`查看 SyncTools Pro for ${d.n} 产品介绍`}>
+              <div className="brand-mark" aria-hidden="true">{d.svg}</div>
               <div className="name">{d.n}</div>
-            </div>
+              <span className="rail-arrow" aria-hidden="true">↗</span>
+            </a>
           ))}
         </div>
       </div>

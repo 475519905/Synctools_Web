@@ -53,6 +53,9 @@ function SubNav({
   const [menuOpen, setMenuOpen] = React.useState(false);
   const buyUrl = 'https://sync-tools.taobao.com/';
   const links = [{
+    href: './#products',
+    label: '产品'
+  }, {
     href: 'Store.html',
     label: '商店'
   }, {
@@ -67,7 +70,7 @@ function SubNav({
   }, React.createElement("div", {
     className: "wrap nav-inner"
   }, React.createElement("a", {
-    href: "SyncTools Pro.html",
+    href: "./",
     className: "logo",
     style: {
       textDecoration: 'none',
@@ -95,24 +98,23 @@ function SubNav({
       gap: 8,
       alignItems: 'center'
     }
-  }, React.createElement(QQLoginButton, null), React.createElement("a", {
+  }, React.createElement("a", {
     className: "btn btn-primary hide-mobile",
     href: buyUrl
   }, "Buy Now \u2192"), React.createElement("button", {
     className: `nav-burger ${menuOpen ? 'open' : ''}`,
     onClick: () => setMenuOpen(!menuOpen),
-    "aria-label": "\u83DC\u5355"
+    "aria-label": "\u83DC\u5355",
+    "aria-expanded": menuOpen
   }, React.createElement("span", null), React.createElement("span", null), React.createElement("span", null))), React.createElement("div", {
     className: `nav-mobile-drawer ${menuOpen ? 'open' : ''}`
   }, React.createElement("a", {
-    href: "SyncTools Pro.html"
+    href: "./"
   }, "\u9996\u9875"), links.map((l, i) => React.createElement("a", {
     key: i,
     href: l.href,
     onClick: () => setMenuOpen(false)
   }, l.label)), React.createElement("a", {
-    href: "Account.html"
-  }, "\u7528\u6237\u4E2D\u5FC3"), React.createElement("a", {
     href: buyUrl,
     style: {
       color: 'var(--accent)',
@@ -166,7 +168,7 @@ function SubFooter() {
   }, React.createElement("div", {
     className: "footer-brand"
   }, React.createElement("a", {
-    href: "SyncTools Pro.html",
+    href: "./",
     className: "logo",
     style: {
       textDecoration: 'none',
@@ -179,7 +181,7 @@ function SubFooter() {
   }, "Transforming everything has never been so simple. \u65E0\u754C\u8854\u63A5\uFF0C\u6B64\u523B\u8FDE\u63A5\u4E16\u754C\u3002")), React.createElement("div", null, React.createElement("h4", null, "Product"), React.createElement("div", {
     className: "links"
   }, React.createElement("a", {
-    href: "SyncTools Pro.html"
+    href: "./"
   }, "\u9996\u9875"), React.createElement("a", {
     href: "Store.html"
   }, "\u5546\u5E97"), React.createElement("a", {

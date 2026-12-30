@@ -12,6 +12,7 @@ function SubNav({ current }) {
   const [menuOpen, setMenuOpen] = React.useState(false);
   const buyUrl = 'https://sync-tools.taobao.com/';
   const links = [
+    { href: './#products', label: '产品' },
     { href: 'Store.html', label: '商店' },
     { href: 'Docs.html', label: '文档' },
     { href: 'Download.html', label: '下载' },
@@ -19,7 +20,7 @@ function SubNav({ current }) {
   return (
     <nav className="nav">
       <div className="wrap nav-inner">
-        <a href="SyncTools Pro.html" className="logo" style={{ textDecoration: 'none', color: 'inherit' }}>
+        <a href="./" className="logo" style={{ textDecoration: 'none', color: 'inherit' }}>
           <div className="logo-mark"><SubLogoMark /></div>
           SyncTools
           <span className="mono" style={{ color: 'var(--fg-mute)', marginLeft: 6 }}>v3.0</span>
@@ -30,18 +31,16 @@ function SubNav({ current }) {
           ))}
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <QQLoginButton />
           <a className="btn btn-primary hide-mobile" href={buyUrl}>Buy Now →</a>
-          <button className={`nav-burger ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(!menuOpen)} aria-label="菜单">
+          <button className={`nav-burger ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(!menuOpen)} aria-label="菜单" aria-expanded={menuOpen}>
             <span/><span/><span/>
           </button>
         </div>
         <div className={`nav-mobile-drawer ${menuOpen ? 'open' : ''}`}>
-          <a href="SyncTools Pro.html">首页</a>
+          <a href="./">首页</a>
           {links.map((l, i) => (
             <a key={i} href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</a>
           ))}
-          <a href="Account.html">用户中心</a>
           <a href={buyUrl} style={{ color: 'var(--accent)', fontWeight: 600 }}>Buy Now →</a>
         </div>
       </div>
@@ -71,7 +70,7 @@ function SubFooter() {
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-brand">
-            <a href="SyncTools Pro.html" className="logo" style={{ textDecoration: 'none', color: 'inherit' }}>
+            <a href="./" className="logo" style={{ textDecoration: 'none', color: 'inherit' }}>
               <div className="logo-mark"><SubLogoMark /></div>
               SyncTools
             </a>
@@ -80,7 +79,7 @@ function SubFooter() {
           <div>
             <h4>Product</h4>
             <div className="links">
-              <a href="SyncTools Pro.html">首页</a>
+              <a href="./">首页</a>
               <a href="Store.html">商店</a>
               <a href="Download.html">下载</a>
               <a href="Docs.html">文档</a>

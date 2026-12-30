@@ -1,0 +1,247 @@
+[
+  {
+    "slug": "cinema-4d",
+    "name": "Cinema 4D",
+    "short": "C4D",
+    "color": "#011a6a",
+    "category": "Motion Design / 动态设计",
+    "title": "Cinema 4D 与 Blender 一键互导插件｜SyncTools Pro for C4D",
+    "description": "SyncTools Pro for Cinema 4D 帮助 C4D 与 Blender 双向复制粘贴模型、材质、灯光、相机、样条及动画，简化 MoGraph 和渲染器迁移工作流。",
+    "headline": "Cinema 4D 与 Blender，双向一键互导",
+    "intro": "在 C4D 完成动态设计，在 Blender 继续材质、布光和渲染。选中场景资产后，通过 SyncTools 的复制与粘贴流程跨软件交接，不再反复手动配置 FBX 导出。",
+    "keywords": ["C4D转Blender", "Blender转C4D", "Cinema 4D互导", "MoGraph动画迁移"],
+    "route": "Blender",
+    "assets": ["模型与层级", "样条", "材质", "灯光与相机", "烘焙动画", "骨骼与权重"],
+    "features": [
+      ["模型、样条与层级", "传递已选模型及支持的曲线和父子关系，减少手动重建场景的工作。"],
+      ["材质与渲染器", "支持基础材质映射；使用相应版本的 Octane 或 Redshift 材质导入器处理兼容材质。复杂节点请在目标软件中检查。"],
+      ["动态设计与动画", "将可交换的 MoGraph 结果、烘焙关键帧及角色骨骼资产交给 Blender 继续制作。"],
+      ["灯光、相机及工程参数", "同步受支持的灯光、相机和项目设置，如场景单位与帧率，便于保持镜头和动画时序。"]
+    ],
+    "scenarios": [
+      ["动态图形到渲染", "在 Cinema 4D 制作设计与动画，烘焙需要的结果后在 Blender 调整材质和镜头。"],
+      ["客户场景交接", "接收 C4D 工程并在对应软件中打开，将选定资产迁移到 Blender 进行后续制作。"]
+    ],
+    "steps": [
+      ["安装对应版本", "将 Cinema 4D 插件放入其 plugins 目录，按安装包说明启用配套 Blender 插件及需要的材质导入器。"],
+      ["从源软件复制", "在 C4D 的 Sync Tools 菜单选中资产并执行 Copy；按需要配置轴向、比例与资产类型。"],
+      ["在目标软件粘贴", "打开 Blender 3D 视图的 SyncTools 侧栏执行 Paste，检查所传资产、帧范围和材质。"]
+    ],
+    "compatibility": "3.2.1 实验性安装包公开支持 Cinema 4D 2024–2026 与 Blender 4.2–5.x，Windows 和 macOS。旧版本及材质导入器有所区别，请以对应安装包说明为准。",
+    "faqs": [
+      ["可以直接在 Blender 打开 .c4d 文件吗？", "SyncTools Pro 是运行中的 C4D 与 Blender 之间的场景复制粘贴工具。不运行 C4D 而直接读取 .c4d 文件属于另一类文件导入工具。"],
+      ["MoGraph 和材质是否全部原样保留？", "可交换的对象层级与烘焙动画可迁移；生成器、特效和渲染器专有节点应按需要烘焙或转换，最终效果需要在目标端核对。"]
+    ],
+    "official": "https://synctools.gumroad.com/l/Synctools-Pro"
+  },
+  {
+    "slug": "maya",
+    "name": "Maya",
+    "short": "MAYA",
+    "color": "#0696d7",
+    "category": "Rigging / 角色动画",
+    "title": "Maya 与 Blender 双向互导插件｜SyncTools Pro for Maya",
+    "description": "SyncTools Pro for Maya 简化 Maya 转 Blender 和 Blender 转 Maya 的模型、UV、骨骼权重、烘焙动画、灯光及相机传输流程。",
+    "headline": "Maya 与 Blender，角色资产顺畅交接",
+    "intro": "把 Maya 的建模、绑定和动画阶段连接到 Blender 的材质、灯光及渲染阶段。通过源端复制、目标端粘贴的工作流，集中处理选择资产和单位匹配。",
+    "keywords": ["Maya转Blender", "Blender转Maya", "Maya骨骼动画导出", "Maya FBX互导"],
+    "route": "Blender",
+    "assets": ["几何体与 UV", "PBR 材质", "骨骼关节与权重", "烘焙动画", "灯光与相机", "父子层级"],
+    "features": [
+      ["模型与 UV 交接", "传递选择的几何体、法线和受支持的 UV 数据，便于继续整理资产与制作材质。"],
+      ["骨骼及烘焙动画", "支持关节、蒙皮等可交换的绑定数据和烘焙关键帧，使角色流程可以跨软件接续。"],
+      ["材质与场景辅助资产", "包含受支持的 PBR 材质属性、可选 Octane 同步，以及灯光、相机变换数据。"],
+      ["单位及层级处理", "通过目标软件预设处理比例、轴向和父子关系，降低交接后反复调整场景的成本。"]
+    ],
+    "scenarios": [
+      ["绑定制作与渲染分工", "在 Maya 整理角色骨骼并烘焙动画，将资产交给 Blender 完成外观调整。"],
+      ["多软件团队迭代", "从 Blender 传回需要修改的模型，在 Maya 中继续编辑，再将结果送回渲染流程。"]
+    ],
+    "steps": [
+      ["安装 Maya 连接器", "按随包指南把脚本放入指定位置或通过 Script Editor 加载，确认主菜单出现 Sync Tools。"],
+      ["准备 Blender 接收端", "安装配套的 Blender 插件，打开 SyncTools 侧栏并确认缓存目录和预设匹配。"],
+      ["执行双向复制粘贴", "在源端选择资产执行 Copy，再在目标端 Paste；检查蒙皮、动画和材质映射。"]
+    ],
+    "compatibility": "公开产品说明支持 Maya 2020 及以后版本，提供 Blender 3.0–5.x 的配套版本；Windows、macOS、Linux 的具体支持以安装包及指南为准。",
+    "faqs": [
+      ["能迁移 Maya 的控制器和复杂约束吗？", "连接器支持可交换的骨骼、权重与烘焙动画；专有控制器、约束或节点网络不一定等价，复杂绑定建议先烘焙并测试。"],
+      ["Maya 与 Blender 的材质能完全一致吗？", "标准材质属性可以映射，但不同渲染器的专有着色器没有一一对应关系，需在接收端确认贴图与材质效果。"]
+    ],
+    "official": "https://synctools.gumroad.com/l/synctools-maya-blender"
+  },
+  {
+    "slug": "blender",
+    "name": "Blender",
+    "short": "BL",
+    "color": "#ea7600",
+    "category": "Cross-DCC / 工作流枢纽",
+    "title": "Blender 跨软件互导插件｜SyncTools Pro for Blender",
+    "description": "从 Blender 连接 Cinema 4D、Maya、3ds Max、Houdini 等 DCC，通过本地 Copy/Paste、FBX 交换及轴向比例预设传递选择的三维资产。",
+    "headline": "Blender，连接你的全部创作流程",
+    "intro": "让 Blender 成为跨软件工作流的枢纽。SyncTools 在 3D 视图侧栏提供复制、粘贴及适配预设，将选中的三维对象传递到兼容的其他连接器，或将其结果接收回当前工程。",
+    "keywords": ["Blender互导插件", "Blender转C4D", "Blender转Maya", "Blender FBX导入导出"],
+    "route": "C4D / Maya",
+    "assets": ["本地模型复制粘贴", "FBX 交换", "比例与轴向", "对象层级", "基础颜色材质", "DCC 预设"],
+    "features": [
+      ["统一的工作入口", "在 Blender 3D 视图侧栏选择 Copy 或 Paste，而不是每次手动创建中间工程文件。"],
+      ["标准数据交换", "使用 FBX 等受支持的交换流程传递几何体；相应连接器支持的材质、动画和其他资产因版本而异。"],
+      ["预设适配", "针对 Cinema 4D、Maya、3ds Max、Houdini 等目标软件配置轴向和缩放，帮助保持资产尺寸。"],
+      ["本地交换工作流", "模型交换通过当前设备或双方约定的缓存位置进行，无需把每个工程手动上传到云端。"]
+    ],
+    "scenarios": [
+      ["将 Blender 用作外观制作端", "从专业建模或动画软件接收对象，在 Blender 进行材质制作、排版和渲染。"],
+      ["跨软件资产循环", "把需要重新绑定、程序化处理或进入游戏引擎的资产交给相应连接器，再完成整个制作过程。"]
+    ],
+    "steps": [
+      ["安装 ZIP", "打开 Blender 偏好设置，从磁盘安装适合当前 Blender 版本的 SyncTools ZIP 并启用。"],
+      ["选择目标预设", "在 3D 视图按 N 打开 SyncTools 侧栏，选择匹配的 DCC 预设和缓存设置。"],
+      ["配对另一端", "安装目标软件的连接器，在两个软件之间使用 Copy/Paste；逐项核查接收结果。"]
+    ],
+    "compatibility": "独立 Blender 连接器公开支持 Blender 5.0.1–5.3；部分较旧版本随专用连接器提供。不同软件所需连接器可能分开提供。",
+    "faqs": [
+      ["只安装 Blender 插件就能连接所有软件吗？", "需要在目标软件安装相应版本的 SyncTools 连接器。单独的 Blender 插件不代表已获得所有连接器许可。"],
+      ["能保留任意几何节点和着色器吗？", "优先交换标准几何及双方支持的属性；几何节点的可编辑结构或软件特有的着色网络不能保证直接重建。需要时先烘焙或应用结果。"]
+    ],
+    "official": "https://superhivemarket.com/products/synctools-for-blender"
+  },
+  {
+    "slug": "houdini",
+    "name": "Houdini",
+    "short": "HOU",
+    "color": "#ff4713",
+    "category": "Procedural FX / 程序化特效",
+    "title": "Houdini 与 Blender 资产互导插件｜SyncTools Pro for Houdini",
+    "description": "SyncTools Pro for Houdini 连接 Houdini 程序化建模、特效制作与 Blender 渲染，支持模型、烘焙动画、PBR 材质、灯光相机的双向传输。",
+    "headline": "Houdini 到 Blender，程序化成果继续创作",
+    "intro": "在 Houdini 生成几何、制作特效或准备烘焙结果，然后将所需资产复制到 Blender 用于材质、布局和渲染。也可以把 Blender 的选择对象送回 Houdini 继续加工。",
+    "keywords": ["Houdini转Blender", "Blender转Houdini", "Houdini特效烘焙", "Houdini FBX互导"],
+    "route": "Blender",
+    "assets": ["多边形几何", "兼容 NURBS 数据", "烘焙关键帧", "PBR 材质", "灯光与相机", "OBJ 对象层级"],
+    "features": [
+      ["程序化几何交接", "将程序化建模后的可交换几何输出给 Blender，继续细化、整理及渲染。"],
+      ["烘焙动画迁移", "使用烘焙关键帧交接受支持的动画结果；流体、粒子和不断变化的拓扑需先选择合适的处理方式。"],
+      ["灯光与场景结构", "在兼容流程中传递可交换的灯光相机变换和 OBJ 对象命名、层级，减少布局重复搭建。"],
+      ["Houdini Shelf 集成", "在 Houdini 的 Shelf 中执行 Copy/Paste，与 Blender SyncTools 侧栏配合完成往返操作。"]
+    ],
+    "scenarios": [
+      ["特效制作到最终渲染", "在 Houdini 进行程序化制作及烘焙，在 Blender 完成受支持数据的材质与灯光设置。"],
+      ["建模原型往返", "把 Blender 的基础模型传到 Houdini 执行程序化加工，再把生成的几何结果送回 Blender。"]
+    ],
+    "steps": [
+      ["配置 Shelf 工具", "按照随包脚本安装指南将 Houdini 连接器加载至脚本或 Shelf，重启后确认 Sync Tools。"],
+      ["准备可传输数据", "选择输出对象或烘焙结果；检查 OBJ 层级、坐标和项目单位。"],
+      ["在 Blender 接收", "安装配套 Blender 插件，匹配缓存目录，执行 Paste 并检查几何、动画和材质。"]
+    ],
+    "compatibility": "公开产品说明支持 Houdini 19 及以后版本、配套 Blender 3.0–5.3，以及 Windows、macOS、Linux。旧版 Houdini 的 Shelf 路径可能需按指南调整。",
+    "faqs": [
+      ["能把完整 Houdini 节点网络传到 Blender 吗？", "SyncTools 的重点是交换资产与可导出的结果，不是把 Houdini SOP、DOP 或 HDA 节点逐个重建为 Blender 节点。"],
+      ["模拟数据怎么交换？", "对于可烘焙的动画或几何结果，先输出为连接器支持的数据形式；体积、粒子及变拓扑缓存应按项目需要选择相应格式并进行测试。"]
+    ],
+    "official": "https://synctools.gumroad.com/l/synctools-houdini-blender"
+  },
+  {
+    "slug": "3ds-max",
+    "name": "3ds Max",
+    "short": "MAX",
+    "color": "#1f9ed9",
+    "category": "ArchViz / 建筑可视化",
+    "title": "3ds Max 与 Blender 一键互导插件｜SyncTools Pro for 3ds Max",
+    "description": "连接 3ds Max 与 Blender，在建筑可视化、场景建模与渲染工作流中双向交换模型、UV、材质、烘焙动画、灯光及相机。",
+    "headline": "3ds Max 与 Blender，场景资产无需重建",
+    "intro": "从 3ds Max 的建筑可视化场景和复杂建模工程出发，把需要的资产交给 Blender 进行后续制作。通过 Sync Tools 菜单与 Blender 侧栏的复制粘贴，减少单位和导出设置反复调整。",
+    "keywords": ["3ds Max转Blender", "Blender转3ds Max", "Max模型互导", "建筑可视化工作流"],
+    "route": "Blender",
+    "assets": ["多边形与法线", "UV 通道", "PBR 材质", "烘焙动画", "灯光及相机", "对象层级"],
+    "features": [
+      ["建筑与模型场景", "选择需要迁移的几何体、法线和 UV，在目标软件继续场景制作。"],
+      ["材质和外观整理", "支持标准材质属性及兼容渲染器同步模式，专有材质按需在目标端修正。"],
+      ["相机及光源", "在兼容流程中传递支持的灯光与相机变换，检查焦距、视野与画面匹配。"],
+      ["MaxScript 工作入口", "利用随包脚本安装连接器，在 3ds Max 的主菜单直接操作 Copy/Paste。"]
+    ],
+    "scenarios": [
+      ["建筑和室内可视化", "将需要的建筑模型交给 Blender 进行镜头布置、材质整理和渲染。"],
+      ["已有资产再利用", "选择现有 Max 工程中的对象，迁移到新项目并检查缩放及 UV。"]
+    ],
+    "steps": [
+      ["安装脚本", "根据 3ds Max 版本加载 SyncTools 随包脚本并确认 Sync Tools 菜单。"],
+      ["准备 Blender 插件", "安装兼容接收端，选择 Max 与 Blender 之间的单位和轴向预设。"],
+      ["复制和检查", "在源端选择对象、执行 Copy，于目标端 Paste，检查比例和材质。"]
+    ],
+    "compatibility": "公开产品说明推荐 3ds Max 2020+、配套 Blender 3.0–5.3、Windows 10/11；2014–2019 属于实验性兼容范围。",
+    "faqs": [
+      ["能在 Blender 直接读取 .max 文件吗？", "此连接器用于已打开的 3ds Max 与 Blender 之间的数据交换，而不是 .max 原生工程文件解析器。"],
+      ["能无条件保留所有修改器堆栈和渲染器节点吗？", "不保证所有应用专有修改器或节点能逐一映射。建议应用或烘焙必要的结果，并核对贴图、材质和几何。"]
+    ],
+    "official": "https://synctools.gumroad.com/l/synctools-3ds-max-blender"
+  },
+  {
+    "slug": "unreal-engine",
+    "name": "Unreal Engine 5",
+    "short": "UE5",
+    "color": "#0e1013",
+    "category": "Level Design / 实时场景",
+    "title": "Unreal Engine 5 场景互导与 DCC 连接｜SyncTools Pro for UE5",
+    "description": "SyncTools Pro for Unreal Engine 5 面向 UE5 关卡设计，支持场景间静态网格 Actor、变换、兼容材质及灯光相机的复制粘贴，并连接 Blender、Maya 等 DCC。",
+    "headline": "Unreal Engine 5，让关卡布局高效复用",
+    "intro": "将已经布置好的静态网格 Actor 复制到另一个 Unreal 场景，或从 Blender、Maya、3ds Max 等兼容 DCC 接收布局数据，让关卡设计更专注于场景的组织与迭代。",
+    "keywords": ["Blender转UE5", "Unreal Engine场景互导", "UE5 Actor复制", "UE5关卡设计工具"],
+    "route": "Blender / DCC",
+    "assets": ["静态网格 Actor", "位置旋转缩放", "兼容材质实例", "灯光与相机", "支持的 Actor 属性", "DCC 布局"],
+    "features": [
+      ["同引擎场景复用", "将选中的静态网格 Actor 布局从一个 UE5 场景复制到另一个项目场景，复用制作结果。"],
+      ["外部 DCC 布局导入", "从兼容的 Blender、Maya 或 3ds Max 连接器接收场景布局及受支持的资产数据。"],
+      ["对象属性与变换", "在支持范围内处理位置、旋转、缩放、材质及 Actor 属性，备齐必要的引用资产。"],
+      ["编辑器内操作", "SyncTools 在 UE 编辑器内提供复制粘贴入口，使数据交换融入关卡流程。"]
+    ],
+    "scenarios": [
+      ["关卡模块复用", "将完成的静态物体布局用于其他关卡，减少逐个重新放置的时间。"],
+      ["DCC 到实时可视化", "先在建模软件摆放基础场景，再送入虚幻引擎检查镜头、灯光和实时效果。"]
+    ],
+    "steps": [
+      ["安装 UE 连接器", "按安装指南配置 UE Python 脚本并确认编辑器菜单中出现 SyncTools。"],
+      ["准备源端资产", "选择需要复制的静态网格 Actor 或兼容 DCC 的布局数据，并检查素材引用。"],
+      ["在目标关卡粘贴", "打开目标场景执行 Paste，检查材质实例、变换和引用资产是否可用。"]
+    ],
+    "compatibility": "公开产品说明支持 Unreal Engine 5.0+、Windows 与 macOS。请按项目版本核查脚本、资产引用及 Python 环境。",
+    "faqs": [
+      ["可以完整迁移蓝图和项目逻辑吗？", "此产品重点是受支持的静态网格 Actor、变换、属性与场景组成，不等同于完整 Unreal 项目的迁移或打包。"],
+      ["跨软件布局导入后需要重新调整吗？", "请核对目标关卡的素材引用、坐标单位及材质实例；不同软件的材质或特殊属性可能需要重新设置。"]
+    ],
+    "official": "https://synctools.gumroad.com/l/synctools-unreal-engine-5-blender"
+  },
+  {
+    "slug": "unity",
+    "name": "Unity",
+    "short": "UNITY",
+    "color": "#111111",
+    "category": "Game Pipeline / 游戏资产",
+    "title": "Unity 与 Blender 等 DCC 场景互导｜SyncTools Pro for Unity",
+    "description": "将 Blender、Maya 或 3ds Max 的场景布局、模型、基础 PBR 材质、灯光及相机传输到 Unity，也可将受支持的场景对象送回 DCC。",
+    "headline": "Unity 与 DCC，让场景制作形成循环",
+    "intro": "在 Blender、Maya 或 3ds Max 制作模型和场景，再把合适的对象交给 Unity 编辑器；也可以将 Unity 中选定的场景数据送回 DCC 修改，让实时内容的制作与返工更顺畅。",
+    "keywords": ["Blender转Unity", "Unity转Blender", "Unity场景导入", "Unity DCC工作流"],
+    "route": "Blender / DCC",
+    "assets": ["静态模型", "基础 PBR 贴图", "灯光与相机", "烘焙关键帧", "场景对象父子关系", "跨 DCC 交换"],
+    "features": [
+      ["DCC 到 Unity 编辑器", "将支持的静态模型、材质、灯光和相机数据送入当前 Unity 场景。"],
+      ["Unity 数据回传", "把选定的场景对象交给兼容 DCC 做几何修正、材质调整与模型精修。"],
+      ["烘焙动画及层级", "交换支持的变换层级与烘焙关键帧；动画控制器或脚本要在 Unity 项目中单独管理。"],
+      ["统一缓存与单位", "让 Unity Editor 菜单与其他软件使用匹配的缓存和缩放预设，减少重复导出步骤。"]
+    ],
+    "scenarios": [
+      ["关卡设计与资产接收", "从建模端接收模型布局，进入 Unity 进行实时预览、交互制作和性能核查。"],
+      ["技术美术迭代", "把发现需要修改的对象送回 DCC，再在 Unity 验证修改后的效果。"]
+    ],
+    "steps": [
+      ["导入 Unity 安装包", "将对应 Unity 版本的 SyncTools 包导入工程，等待编辑器编译后确认菜单。"],
+      ["匹配缓存与源端", "在外部 DCC 软件启用兼容连接器，确认共享的缓存路径和单位预设。"],
+      ["执行 Copy/Paste", "从源场景选择受支持的对象，在另一端粘贴并检查素材、变换及动画。"]
+    ],
+    "compatibility": "公开产品说明支持 Unity 2021 LTS 及以后版本、Windows 10/11 与 macOS 13+；其他 DCC 需安装配套版本的连接器。",
+    "faqs": [
+      ["会完整复制 Unity Prefab、脚本和游戏逻辑吗？", "此连接器主要用于交换可支持的场景数据，不应将其当作完整 Unity 工程、Prefab 行为或脚本迁移方案。"],
+      ["URP 与 HDRP 材质能原样转移吗？", "支持基础 PBR 数据交换，但具体渲染管线的专有 Shader 与组件需要在目标项目中核对或重新配置。"]
+    ],
+    "official": "https://synctools.gumroad.com/l/synctools-unity-blender"
+  }
+]

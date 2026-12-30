@@ -4,4 +4,11 @@
   <url><loc>https://synctools.cn/Store.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://synctools.cn/Docs.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://synctools.cn/Download.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synctools.cn/products/cinema-4d/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synctools.cn/products/maya/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synctools.cn/products/blender/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synctools.cn/products/houdini/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synctools.cn/products/3ds-max/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synctools.cn/products/unreal-engine/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synctools.cn/products/unity/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
